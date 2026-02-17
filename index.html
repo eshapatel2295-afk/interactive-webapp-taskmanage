@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Focus — Smart Productivity Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       TOP BAR
+  ═══════════════════════════════════════ -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="logo">
+        <span class="logo-mark">◆</span>
+        <span class="logo-name">Focus</span>
+      </div>
+      <div class="greeting-wrap">
+        <span class="greeting" id="greeting">Good morning</span>
+        <span class="greeting-sep">—</span>
+        <span class="quote-text" id="quote-text">Loading your daily spark…</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="weather-chip" id="weather-chip" title="Click to refresh quote">
+        <span class="weather-icon" id="weather-icon">✦</span>
+        <span class="weather-label" id="weather-label">Today</span>
+      </div>
+      <button class="theme-btn" id="theme-btn" title="Toggle theme (T)" aria-label="Toggle dark mode">
+        <span class="theme-icon-wrap">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════
+       MAIN LAYOUT
+  ═══════════════════════════════════════ -->
+  <main class="dashboard">
+
+    <!-- LEFT COLUMN -->
+    <aside class="col-left">
+
+      <!-- CLOCK CARD -->
+      <div class="card clock-card" id="clock-card">
+        <div class="card-eyebrow">Live Time</div>
+        <div class="clock-display">
+          <div class="clock-time" id="clock-time">00:00:00</div>
+          <div class="clock-period" id="clock-period">AM</div>
+        </div>
+        <div class="clock-date" id="clock-date">Loading…</div>
+        <div class="clock-deco">
+          <div class="deco-ring r1"></div>
+          <div class="deco-ring r2"></div>
+          <div class="deco-dot" id="clock-dot"></div>
+        </div>
+      </div>
+
+      <!-- STATS CARD -->
+      <div class="card stats-card">
+        <div class="card-eyebrow">Today's Stats</div>
+        <div class="stats-grid">
+          <div class="stat-block">
+            <div class="stat-value" id="stat-total">0</div>
+            <div class="stat-label">Total</div>
+          </div>
+          <div class="stat-block accent">
+            <div class="stat-value" id="stat-done">0</div>
+            <div class="stat-label">Done</div>
+          </div>
+          <div class="stat-block muted">
+            <div class="stat-value" id="stat-pending">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-section">
+          <div class="progress-header">
+            <span class="progress-label">Productivity</span>
+            <span class="progress-pct" id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+          </div>
+          <div class="progress-message" id="progress-message">Add tasks to get started</div>
+        </div>
+
+        <!-- Mini Chart -->
+        <div class="chart-section">
+          <div class="chart-label">Task Breakdown</div>
+          <div class="donut-wrap">
+            <svg class="donut" viewBox="0 0 80 80" id="donut-svg">
+              <circle class="donut-bg" cx="40" cy="40" r="30" />
+              <circle class="donut-fill" cx="40" cy="40" r="30" id="donut-fill"
+                stroke-dasharray="0 188.5"
+                stroke-dashoffset="47.1" />
+            </svg>
+            <div class="donut-center">
+              <span class="donut-pct" id="donut-pct">0%</span>
+              <span class="donut-sub">done</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMER CARD -->
+      <div class="card timer-card">
+        <div class="card-eyebrow">Focus Timer</div>
+        <div class="timer-modes">
+          <button class="timer-mode active" data-mins="25">Pomodoro</button>
+          <button class="timer-mode" data-mins="5">Break</button>
+          <button class="timer-mode" data-mins="15">Long Break</button>
+        </div>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button class="timer-btn start" id="timer-start" onclick="timerStart()">▶ Start</button>
+          <button class="timer-btn reset" id="timer-reset" onclick="timerReset()">↺ Reset</button>
+        </div>
+        <div class="timer-sessions">
+          <span class="sessions-label">Sessions today:</span>
+          <span class="sessions-count" id="sessions-count">0</span>
+          <div class="sessions-dots" id="sessions-dots"></div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT COLUMN — TASK MANAGER -->
+    <section class="col-right">
+      <div class="card tasks-card">
+
+        <!-- Task Header -->
+        <div class="tasks-header">
+          <div class="tasks-title-wrap">
+            <h1 class="tasks-title">Task Board</h1>
+            <span class="task-counter" id="task-counter">0 tasks</span>
+          </div>
+          <div class="tasks-header-actions">
+            <button class="icon-btn" id="clear-done-btn" onclick="clearCompleted()" title="Clear completed">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+            </button>
+            <button class="icon-btn" id="sort-btn" onclick="cycleSortMode()" title="Sort tasks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="9" y1="18" x2="15" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-filter-bar">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" placeholder="Search tasks…" oninput="handleSearch(this.value)" />
+            <button class="search-clear" id="search-clear" onclick="clearSearch()" style="display:none">✕</button>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all" onclick="setFilter('all',this)">All</button>
+            <button class="filter-tab" data-filter="pending" onclick="setFilter('pending',this)">Active</button>
+            <button class="filter-tab" data-filter="done" onclick="setFilter('done',this)">Done</button>
+          </div>
+        </div>
+
+        <!-- Add Task Form -->
+        <form class="add-task-form" id="add-task-form" onsubmit="handleAddTask(event)">
+          <div class="add-task-row">
+            <input type="text" id="task-input" class="task-input" placeholder="What needs to get done?" maxlength="120" autocomplete="off" />
+            <button type="submit" class="add-btn" id="add-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <div class="add-task-extras">
+            <select id="task-priority" class="priority-select">
+              <option value="none">No priority</option>
+              <option value="low">🟢 Low</option>
+              <option value="medium">🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+            <select id="task-category" class="category-select">
+              <option value="general">📌 General</option>
+              <option value="work">💼 Work</option>
+              <option value="personal">🏠 Personal</option>
+              <option value="health">❤️ Health</option>
+              <option value="learning">📚 Learning</option>
+            </select>
+            <input type="date" id="task-due" class="due-input" title="Due date" />
+            <span class="char-count" id="char-count">0/120</span>
+          </div>
+        </form>
+
+        <!-- Task List -->
+        <div class="task-list-wrap">
+          <ul class="task-list" id="task-list">
+            <!-- Tasks rendered by JS -->
+          </ul>
+
+          <!-- Empty State -->
+          <div class="empty-state" id="empty-state">
+            <div class="empty-illustration">
+              <div class="empty-circle"></div>
+              <div class="empty-check">✓</div>
+            </div>
+            <p class="empty-title">All clear!</p>
+            <p class="empty-sub">Add a task above to get started.</p>
+          </div>
+
+          <!-- No Results -->
+          <div class="no-results" id="no-results" style="display:none">
+            <span class="no-results-icon">⊘</span>
+            <p>No tasks match your search.</p>
+          </div>
+        </div>
+
+        <!-- Drag hint -->
+        <div class="drag-hint" id="drag-hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"><path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/></svg>
+          Drag tasks to reorder
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════
+       EDIT MODAL
+  ═══════════════════════════════════════ -->
+  <div class="modal-backdrop" id="edit-modal" onclick="closeEditModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 class="modal-title">Edit Task</h3>
+        <button class="modal-close" onclick="closeEditModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="modal-label">Task</label>
+        <input type="text" id="edit-input" class="modal-input" maxlength="120" placeholder="Task description…" />
+        <div class="modal-row">
+          <div class="modal-field">
+            <label class="modal-label">Priority</label>
+            <select id="edit-priority" class="modal-select">
+              <option value="none">No priority</option>
+              <option value="low">🟢 Low</option>
+              <option value="medium">🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+          <div class="modal-field">
+            <label class="modal-label">Category</label>
+            <select id="edit-category" class="modal-select">
+              <option value="general">📌 General</option>
+              <option value="work">💼 Work</option>
+              <option value="personal">🏠 Personal</option>
+              <option value="health">❤️ Health</option>
+              <option value="learning">📚 Learning</option>
+            </select>
+          </div>
+        </div>
+        <label class="modal-label">Due Date</label>
+        <input type="date" id="edit-due" class="modal-input" />
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn cancel" onclick="closeEditModal()">Cancel</button>
+        <button class="modal-btn save" onclick="saveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       TOAST CONTAINER
+  ═══════════════════════════════════════ -->
+  <div class="toast-zone" id="toast-zone"></div>
+
+  <!-- ═══════════════════════════════════════
+       CONFETTI CANVAS
+  ═══════════════════════════════════════ -->
+  <canvas class="confetti-canvas" id="confetti-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
